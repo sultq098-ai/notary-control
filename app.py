@@ -29,8 +29,8 @@ DATA_DIR = ROOT / "data"
 UPLOADS_DIR = ROOT / "uploads"
 STATIC_DIR = ROOT / "static"
 DB_PATH = DATA_DIR / "notary_control.sqlite3"
-HOST = "127.0.0.1"
-PORT = int(os.environ.get("NOTARY_CONTROL_PORT", "8765"))
+HOST = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+PORT = int(os.environ.get("PORT") or os.environ.get("NOTARY_CONTROL_PORT", "8765"))
 APP_PASSWORD = os.environ.get("NOTARY_CONTROL_PASSWORD", "123456")
 APP_SECRET = os.environ.get("NOTARY_CONTROL_SECRET", "change-this-secret-before-hosting")
 AUTH_COOKIE = "notary_control_session"
@@ -598,10 +598,12 @@ class App(BaseHTTPRequestHandler):
 def main() -> None:
     init_db()
     server = ThreadingHTTPServer((HOST, PORT), App)
-    url = f"http://{HOST}:{PORT}"
-    threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    display_host = "127.0.0.1" if HOST == "0.0.0.0" else HOST
+    url = f"http://{display_host}:{PORT}"
+    if HOST in {"127.0.0.1", "localhost"}:
+        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     print(f"Service is running: {url}")
-    print("Keep this window open while you use the service.")
+    print("Keep this window open while you use the service locally.")
     print("Press Ctrl+C to stop.")
     server.serve_forever()
 

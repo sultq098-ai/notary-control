@@ -53,7 +53,7 @@ if errorlevel 1 (
 "%GIT%" config user.name "%LOGIN%"
 "%GIT%" config user.email "%LOGIN%@users.noreply.github.com"
 
-"%GIT%" add app.py static README.md PRD.md start.bat .gitignore push_to_github.bat requirements.txt Procfile
+"%GIT%" add app.py static README.md PRD.md start.bat .gitignore push_to_github.bat requirements.txt Procfile render.yaml
 "%GIT%" commit -m "Initial notary control service"
 if errorlevel 1 (
   echo Commit was not created. This is okay if there are no new changes.

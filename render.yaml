@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: notary-control
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python app.py"
+    envVars:
+      - key: NOTARY_CONTROL_PASSWORD
+        sync: false
+      - key: NOTARY_CONTROL_SECRET
+        generateValue: true
