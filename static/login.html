@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body class="login-page">
+    <main class="login-box">
+      <h1>Контроль исполнительных надписей</h1>
+      <p>Введите пароль для доступа к заявкам и документам.</p>
+      <form id="loginForm">
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required autofocus></label>
+        <button class="primary" type="submit">Войти</button>
+      </form>
+      <div id="loginError" class="login-error"></div>
+    </main>
+    <script>
+      document.querySelector("#loginForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const password = event.currentTarget.elements.password.value;
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password }),
+        });
+        if (response.ok) {
+          location.href = "/";
+          return;
+        }
+        document.querySelector("#loginError").textContent = "Неверный пароль.";
+      });
+    </script>
+  </body>
+</html>

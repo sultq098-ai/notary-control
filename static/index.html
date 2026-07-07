@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Контроль исполнительных надписей</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Контроль исполнительных надписей</h1>
+        <p>Отправка пакетов нотариусам и контроль 15 рабочих дней.</p>
+      </div>
+      <div class="summary" id="summary"></div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="case">Заявка</button>
+          <button class="tab" data-tab="notary">Нотариус</button>
+          <button class="tab" data-tab="settings">Почта</button>
+        </div>
+
+        <form id="caseForm" class="tab-page active">
+          <h2>Новая заявка</h2>
+          <label>Должник<input name="debtor_name" required placeholder="ФИО или наименование"></label>
+          <label>Взыскатель<input name="creditor_name" required placeholder="Кредитор"></label>
+          <div class="grid-2">
+            <label>Сумма<input name="amount" placeholder="например, 350 000"></label>
+            <label>Договор<input name="contract_number" placeholder="номер / дата"></label>
+          </div>
+          <label>Нотариус<select name="notary_id" id="caseNotary"></select></label>
+          <label>Комментарий<textarea name="comment" rows="3" placeholder="внутренняя заметка"></textarea></label>
+          <div class="docs">
+            <label>Заявление<input type="file" name="statement"></label>
+            <label>Оборотная ведомость<input type="file" name="turnover"></label>
+            <label>Реестр<input type="file" name="registry"></label>
+            <label>Личное дело<input type="file" name="personal_file"></label>
+          </div>
+          <button class="primary" type="submit">Сохранить заявку</button>
+        </form>
+
+        <form id="notaryForm" class="tab-page">
+          <h2>Новый нотариус</h2>
+          <label>Имя<input name="name" required placeholder="Нотариус"></label>
+          <label>Email<input name="email" required type="email" placeholder="notary@example.kz"></label>
+          <label>Телефон<input name="phone" placeholder="+7 ..."></label>
+          <label>Заметка<textarea name="notes" rows="4"></textarea></label>
+          <button class="primary" type="submit">Добавить нотариуса</button>
+          <div id="notaryList" class="mini-list"></div>
+        </form>
+
+        <form id="settingsForm" class="tab-page">
+          <h2>Настройки отправки</h2>
+          <label>SMTP сервер<input name="smtp_host" placeholder="smtp.gmail.com"></label>
+          <div class="grid-2">
+            <label>Порт<input name="smtp_port" value="587"></label>
+            <label>Логин<input name="smtp_user" placeholder="ваш email"></label>
+          </div>
+          <label>Пароль приложения<input name="smtp_password" type="password" placeholder="оставьте пустым, чтобы не менять"></label>
+          <label>Адрес отправителя<input name="smtp_from" placeholder="ваш email"></label>
+          <label class="check"><input type="checkbox" name="smtp_tls" checked> Использовать STARTTLS</label>
+          <label>Тема письма<input name="mail_subject" placeholder="Пакет документов для исполнительной надписи: {debtor_name}"></label>
+          <label>Текст письма<textarea name="mail_body" rows="7"></textarea></label>
+          <button class="primary" type="submit">Сохранить почту</button>
+        </form>
+      </section>
+
+      <section class="work">
+        <div class="toolbar">
+          <input id="search" placeholder="Поиск по должнику, взыскателю, нотариусу">
+          <select id="filter">
+            <option value="all">Все</option>
+            <option value="draft">Черновики</option>
+            <option value="sent">На контроле</option>
+            <option value="overdue">Просрочено</option>
+            <option value="completed">Исполнено</option>
+          </select>
+        </div>
+        <div id="cases" class="cases"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
